@@ -1,0 +1,21 @@
+{
+  "name": "circular-economy-recycle",
+  "version": "1.0.0",
+  "private": true,
+  "description": "循环经济旧物回收上门估价全栈应用",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:user": "npm run dev -w @recycle/frontend-user",
+    "dev:collector": "npm run dev -w @recycle/frontend-collector",
+    "dev:admin": "npm run dev -w @recycle/frontend-admin",
+    "dev:backend": "concurrently \"npm run dev -w @recycle/backend-valuation\" \"npm run dev -w @recycle/backend-booking\" \"npm run dev -w @recycle/backend-collector\" \"npm run dev -w @recycle/backend-settlement\" \"npm run dev -w @recycle/backend-flow\" \"npm run dev -w @recycle/backend-points\" \"npm run dev -w @recycle/backend-ops\"",
+    "build:all": "npm run build -w @recycle/api-contracts && npm run build -w @recycle/backend-valuation && npm run build -w @recycle/backend-booking && npm run build -w @recycle/backend-collector && npm run build -w @recycle/backend-settlement && npm run build -w @recycle/backend-flow && npm run build -w @recycle/backend-points && npm run build -w @recycle/backend-ops",
+    "test": "npm test --workspaces"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "typescript": "^5.4.5"
+  }
+}
